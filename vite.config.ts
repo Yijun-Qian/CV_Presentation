@@ -1,5 +1,8 @@
+import { copyFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
+import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
@@ -22,6 +25,25 @@ function normalizeBase(value: string): string {
   return value.endsWith('/') ? value : `${value}/`;
 }
 
+/**
+ * BrowserRouter 在 GitHub Pages 上需要 404 回退：
+ * 将 index.html 复制为 404.html，深链接（/repo/about）会返回 404.html，
+ * 浏览器仍加载同一套 JS，并由 BrowserRouter 根据 pathname 渲染对应页面。
+ */
+function githubPagesSpaFallback(): Plugin {
+  return {
+    name: 'github-pages-spa-fallback',
+    apply: 'build',
+    closeBundle() {
+      const outDir = resolve(process.cwd(), 'dist');
+      const indexFile = resolve(outDir, 'index.html');
+      if (existsSync(indexFile)) {
+        copyFileSync(indexFile, resolve(outDir, '404.html'));
+      }
+    },
+  };
+}
+
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const repoName = process.env.VITE_REPO_NAME ?? env.VITE_REPO_NAME;
@@ -40,7 +62,7 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     base: isDevServer ? '/' : basePath,
-    plugins: [react()],
+    plugins: [react(), githubPagesSpaFallback()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

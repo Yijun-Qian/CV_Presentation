@@ -8,7 +8,7 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '@/config/sections';
-import { useSceneStore, useUIStore } from '@/store';
+import { useSceneStore } from '@/store';
 import { pageIdFromPath } from '@/utils/navigation';
 
 export function useRouteSync(): void {
@@ -23,7 +23,6 @@ export function useRouteSync(): void {
     scene.clearSelection();
     scene.hoverNode(null);
     scene.setScrollProgress(0);
-    useUIStore.getState().closeMobileNav();
 
     const item = page
       ? NAV_ITEMS.find((navItem) => navItem.id === page)

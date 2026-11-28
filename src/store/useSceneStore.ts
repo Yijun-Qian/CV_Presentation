@@ -75,11 +75,18 @@ function detectInitialState(): {
 
 const initial = detectInitialState();
 
-/** 首次加载时根据 hash 路由确定场景页面，避免深链接先渲染 home 相机 */
+/** 首次加载时根据 pathname 确定场景页面，避免深链接先渲染 home 相机 */
 function detectInitialSection(): SectionId {
   if (typeof window === 'undefined') return 'home';
-  const hashPath = window.location.hash.replace(/^#/, '') || '/';
-  return pageIdFromPath(hashPath) ?? 'home';
+
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const pathname = window.location.pathname;
+  const routePath =
+    base && pathname.startsWith(base)
+      ? pathname.slice(base.length) || '/'
+      : pathname;
+
+  return pageIdFromPath(routePath || '/') ?? 'home';
 }
 
 export const useSceneStore = create<SceneState>()((set) => ({

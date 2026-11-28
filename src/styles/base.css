@@ -260,12 +260,12 @@ select {
 .page-view {
   position: relative;
   min-height: 100svh;
-  padding: calc(var(--nav-height) + clamp(48px, 7vh, 84px)) 0
-    clamp(72px, 9vh, 110px);
+  padding: clamp(78px, 9vh, 108px) 0 clamp(72px, 9vh, 110px);
 }
 
 .page-view--home {
-  padding-top: calc(var(--nav-height) + 40px);
+  min-height: 100svh;
+  padding-top: clamp(76px, 10vh, 126px);
   padding-bottom: clamp(56px, 7vh, 84px);
 }
 

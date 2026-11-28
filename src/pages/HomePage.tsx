@@ -1,21 +1,11 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { NAV_ITEMS } from '@/config/sections';
-import { SCENE_NODES } from '@/data/mock';
-import { useSceneStore } from '@/store';
-import { cx } from '@/utils/format';
 import { pagePath } from '@/utils/navigation';
-import { NODE_KIND_COLOR } from '@/utils/scene';
 import { GlowButton } from '@/components/ui/GlowButton';
-import { PageNav } from '@/components/ui/PageNav';
-import { Reveal } from '@/components/ui/Reveal';
-import { StatusDot } from '@/components/ui/Tag';
 
-/** 首页：主题欢迎页 + 3D 概念节点入口 + 页面导览，不展示个人资料 */
+/** 首页：无导航栏的沉浸式主题页，页面入口完全由 3D 线框球周围的顶点承担 */
 export function HomePage(): ReactNode {
-  const hoveredNodeId = useSceneStore((state) => state.hoveredNodeId);
-  const selectedNodeId = useSceneStore((state) => state.selectedNodeId);
-
   return (
     <div className="page-view page-view--home" data-page="home">
       <div className="container hero">
@@ -63,100 +53,20 @@ export function HomePage(): ReactNode {
             </span>
           </div>
 
-          <div className="hero__scroll" aria-hidden="true">
-            <span className="hero__scroll-line" />
-            <span>SCROLL TO EXPLORE</span>
-          </div>
+          {/* 平板 / 手机端的页面入口；桌面端由 3D 线框球周围的六个顶点标签承担 */}
+          <nav className="hero__page-links" aria-label="页面导航">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.id}
+                to={pagePath(item.id)}
+                className="hero__page-link"
+              >
+                <span>{item.index}</span>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-
-        <Reveal className="hero__panel surface" delay={0.15}>
-          <header className="panel-head">
-            <div>
-              <p className="panel-kicker">NEURAL NODE MAP</p>
-              <p className="panel-title">3D 概念节点</p>
-            </div>
-            <span className="panel-status">
-              <StatusDot />
-              {String(SCENE_NODES.length).padStart(2, '0')} NODES
-            </span>
-          </header>
-
-          <ul className="node-list">
-            {SCENE_NODES.map((node) => {
-              const active =
-                node.id === hoveredNodeId || node.id === selectedNodeId;
-              return (
-                <li key={node.id}>
-                  <button
-                    type="button"
-                    className={cx('node-list__item', active && 'is-active')}
-                    onMouseEnter={() => useSceneStore.getState().hoverNode(node.id)}
-                    onMouseLeave={() => useSceneStore.getState().hoverNode(null)}
-                    onFocus={() => useSceneStore.getState().hoverNode(node.id)}
-                    onBlur={() => useSceneStore.getState().hoverNode(null)}
-                    onClick={() => useSceneStore.getState().selectNode(node.id)}
-                  >
-                    <span
-                      className="node-list__dot"
-                      style={{ background: NODE_KIND_COLOR[node.kind] }}
-                      aria-hidden="true"
-                    />
-                    <span className="node-list__text">
-                      <span className="node-list__code">{node.code}</span>
-                      <span className="node-list__label">{node.label}</span>
-                    </span>
-                    <span className="node-list__arrow" aria-hidden="true">
-                      ↘
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <footer className="panel-foot">
-            <span>3D 概念图 · 点击查看节点说明</span>
-            <span className="panel-foot__count">CONCEPT / 3D</span>
-          </footer>
-        </Reveal>
-      </div>
-
-      <div className="container home-explore">
-        <div className="home-explore__head">
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow__index">NAV</span>
-              <span className="eyebrow__rule" aria-hidden="true" />
-              <span>EXPLORE / 浏览页面</span>
-            </p>
-            <h2 className="home-explore__title">按主题进入独立页面</h2>
-          </div>
-          <p className="home-explore__desc">
-            内容已按主题拆分为独立页面，导航栏与右侧页面指示器均可直接跳转。
-          </p>
-        </div>
-
-        <div className="explore-grid">
-          {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => (
-            <Link
-              key={item.id}
-              to={pagePath(item.id)}
-              className="explore-card surface"
-            >
-              <span className="explore-card__head">
-                <span className="explore-card__index">{item.index}</span>
-                <span className="explore-card__arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </span>
-              <span className="explore-card__title">{item.label}</span>
-              <span className="explore-card__en">{item.en}</span>
-              <p className="explore-card__desc">{item.summary}</p>
-            </Link>
-          ))}
-        </div>
-
-        <PageNav current="home" />
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
+import { useEffect } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Footer } from '@/components/layout/Footer';
 import { HudFrame } from '@/components/layout/HudFrame';
-import { NavBar } from '@/components/layout/NavBar';
-import { PageRail } from '@/components/layout/PageRail';
+import { SideNav } from '@/components/layout/SideNav';
 import { LoadingOverlay } from '@/components/ui/LoadingOverlay';
 import { NodeDetailPanel } from '@/components/ui/NodeDetailPanel';
 import { SceneConsole } from '@/components/ui/SceneConsole';
@@ -24,10 +24,23 @@ import {
   PublicationsPage,
   ResearchPage,
 } from '@/pages';
+import { useUIStore } from '@/store';
 import { SceneCanvas } from '@/three';
+import { cx } from '@/utils/format';
+import { bindRouterNavigate } from '@/utils/navigation';
 
 export default function App() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
+  const sideNavOpen = useUIStore((state) => state.sideNavOpen);
+  const hasSideNav = !isHome;
+
+  // 3D HTML 标签脱离 Router 上下文，通过全局绑定实现 SPA 跳转
+  useEffect(() => {
+    bindRouterNavigate(navigate);
+    return () => bindRouterNavigate(null);
+  }, [navigate]);
 
   // 全局事件 → Zustand：启动进度、指针、页面滚动、路由同步
   useBootSequence();
@@ -37,7 +50,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="app">
+      <div
+        className={cx(
+          'app',
+          hasSideNav && sideNavOpen && 'app--side-nav-open',
+        )}
+      >
         <a
           className="skip-link"
           href="#main"
@@ -54,7 +72,7 @@ export default function App() {
         <div className="page">
           <HudFrame />
           <ScrollProgress />
-          <NavBar />
+          {hasSideNav ? <SideNav /> : null}
 
           <main id="main" tabIndex={-1}>
             <motion.div
@@ -77,7 +95,6 @@ export default function App() {
           </main>
 
           <Footer />
-          <PageRail />
           <SceneConsole />
           <SceneTooltip />
           <NodeDetailPanel />
@@ -89,3 +106,4 @@ export default function App() {
     </MotionConfig>
   );
 }
+

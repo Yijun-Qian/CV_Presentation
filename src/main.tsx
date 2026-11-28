@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import '@/styles/index.css';
 
@@ -9,12 +9,14 @@ if (!container) {
   throw new Error('未找到 #root 容器，请检查 index.html');
 }
 
-// HashRouter：GitHub Pages 静态托管下无需 404.html 回退，
-// 直接访问 https://<user>.github.io/<repo>/#/research 也能正确渲染。
+// BrowserRouter + 部署 base：生产环境路由形如 /CV_Presentation/about。
+// GitHub Pages 的深链接由构建产物 404.html（index.html 副本）回退。
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
 createRoot(container).render(
   <StrictMode>
-    <HashRouter>
+    <BrowserRouter basename={basename}>
       <App />
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 );

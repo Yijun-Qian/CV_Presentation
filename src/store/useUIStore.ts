@@ -7,8 +7,6 @@
 import { create } from 'zustand';
 
 interface UIState {
-  /** 移动端导航抽屉 */
-  mobileNavOpen: boolean;
   /** 启动进度 0 ~ 100 */
   bootProgress: number;
   /** 启动动画是否结束（结束后卸载加载层） */
@@ -17,28 +15,34 @@ interface UIState {
   publicationTag: string;
   /** 右下角 3D 控制台是否展开 */
   consoleOpen: boolean;
+  /** 子页面左侧导航是否展开 */
+  sideNavOpen: boolean;
 
-  toggleMobileNav: () => void;
-  closeMobileNav: () => void;
   setBootProgress: (value: number) => void;
   completeBoot: () => void;
   setPublicationTag: (tag: string) => void;
   toggleConsole: () => void;
+  setSideNavOpen: (open: boolean) => void;
+  toggleSideNav: () => void;
 }
 
+const defaultSideNavOpen =
+  typeof window === 'undefined'
+    ? false
+    : window.matchMedia('(min-width: 1024px)').matches;
+
 export const useUIStore = create<UIState>()((set) => ({
-  mobileNavOpen: false,
   bootProgress: 0,
   booted: false,
   publicationTag: 'all',
   consoleOpen: false,
+  sideNavOpen: defaultSideNavOpen,
 
-  toggleMobileNav: () =>
-    set((state) => ({ mobileNavOpen: !state.mobileNavOpen })),
-  closeMobileNav: () => set({ mobileNavOpen: false }),
   setBootProgress: (value) =>
     set({ bootProgress: Math.min(100, Math.max(0, value)) }),
   completeBoot: () => set({ bootProgress: 100, booted: true }),
   setPublicationTag: (tag) => set({ publicationTag: tag }),
   toggleConsole: () => set((state) => ({ consoleOpen: !state.consoleOpen })),
+  setSideNavOpen: (open) => set({ sideNavOpen: open }),
+  toggleSideNav: () => set((state) => ({ sideNavOpen: !state.sideNavOpen })),
 }));

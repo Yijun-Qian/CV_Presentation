@@ -56,8 +56,8 @@ export const NAV_ITEMS: NavItem[] = [
 export const SECTION_SCENE: Record<SectionId, SectionSceneConfig> = {
   home: {
     id: 'home',
-    camera: [0, 1.15, 9.6],
-    target: [0, 0.3, 0],
+    camera: [0.2, 1.2, 9.7],
+    target: [-2.3, 0.35, 0],
     accent: '#38bdf8',
     rotation: 1,
     graphIntensity: 0.55,

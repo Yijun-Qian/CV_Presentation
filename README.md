@@ -7,10 +7,6 @@
 
 > 技术栈：Vite 7 + React 19 + TypeScript 5.9 + Zustand 5 + React Router 7 + React Three Fiber 9 + drei + postprocessing + framer-motion
 
-![首页预览](docs/preview.jpg)
-
-> 预览：首页主题欢迎页、3D 概念节点与页面导览；个人资料集中在「关于我」页。
-
 ---
 
 ## 目录
@@ -34,7 +30,7 @@
 | 维度 | 设计决策 |
 | --- | --- |
 | 页面形态 | 6 个独立路由页面（首页 / 简介 / 研究 / 成果 / 项目 / 联系），固定 3D 画布作为共享背景，页面内容覆盖其上 |
-| 路由 | `react-router-dom` 的 **HashRouter**，URL 形如 `/#/research`；GitHub Pages 静态托管无需 404.html 回退 |
+| 路由 | `react-router-dom` 的 **BrowserRouter**，URL 形如 `/research`；构建时自动生成 `404.html` 作为 GitHub Pages 深链接回退 |
 | 页面切换 | framer-motion 入场动画 + 滚动复位 + 路由同步 Zustand；3D 相机按当前页面平滑插值 |
 | 3D 主题 | 抽象智能体线框 + 神经节点网络 + 粒子星云 + 空间网格 + 地面扫描波，全部程序化几何体，无外部模型/贴图依赖 |
 | 状态管理 | `useSceneStore` 管理 3D 与跨页交互，`useUIStore` 管理纯 UI；高频数据在 `useFrame` 中通过 `getState()` 读取 |
@@ -48,7 +44,7 @@
 
 | 路由 | 页面 | 主要内容 |
 | --- | --- | --- |
-| `/` | 首页 | 主题欢迎页、3D 概念节点、页面导览（不展示个人资料） |
+| `/` | 首页 | 沉浸式主题页、线框球右侧布局、六顶点页面入口（无顶部导航栏） |
 | `/about` | 简介 | 姓名、照片、学校、邮箱、身份信息、学习原则 |
 | `/research` | 研究 | 具身智能相关的学习兴趣 + 入门学习路线 |
 | `/publications` | 成果 | 暂无发表，「敬请期待」空状态 |
@@ -56,10 +52,12 @@
 | `/contact` | 联系 | GitHub、交流形式、待补充联系方式 |
 | `*` | 404 | 未匹配路由的降级页面 |
 
-页面底部有「上一页 / 下一页」导航，顶部导航与右侧页面指示器均基于当前路由高亮。
+页面底部有「上一页 / 下一页」导航；首页的六个页面入口固定在线框球周围，
+子页面左侧提供可折叠的导航栏（桌面端默认展开，移动端为带遮罩的抽屉）。
+全站不使用顶部导航栏和右侧页面指示器。
 
-> HashRouter 的实际 URL 会带 `#`，例如 `https://<user>.github.io/CV_Presentation/#/research`。
-> 若要改成无 `#` 的 BrowserRouter，需要额外提供 GitHub Pages 的 `404.html` 回退，见部署章节。
+> 站点使用 BrowserRouter，地址不带 `#`，例如 `https://<user>.github.io/CV_Presentation/research`。
+> GitHub Pages 的深链接由构建产物 `404.html`（`index.html` 副本）回退，见部署章节。
 
 ---
 
@@ -97,7 +95,7 @@ CV_Presentation/
 │  ├─ .nojekyll                   # GitHub Pages 必需
 │  └─ favicon.svg
 ├─ src/
-│  ├─ main.tsx                    # HashRouter + React 挂载
+│  ├─ main.tsx                    # BrowserRouter + React 挂载
 │  ├─ App.tsx                     # 布局、路由表、页面过渡、全局 Hook
 │  ├─ types/                      # 内容 / 场景类型定义
 │  │  ├─ content.ts
@@ -143,7 +141,7 @@ CV_Presentation/
 │  │  ├─ NotFoundPage.tsx
 │  │  └─ index.ts
 │  ├─ components/
-│  │  ├─ layout/                  # NavBar / PageRail / HudFrame / Footer
+│  │  ├─ layout/                  # SideNav / HudFrame / Footer
 │  │  └─ ui/                      # PageFrame / PageNav / EmptyState / Loading / Console …
 │  ├─ styles/                     # base / layout / components / sections / pages / animations
 │  └─ utils/                      # 占位符渲染、页面路径、场景数据派生
@@ -155,7 +153,7 @@ CV_Presentation/
 - **路径别名**：`@/* → src/*`（见 `vite.config.ts` 与 `tsconfig.app.json`）
 - **严格类型**：`strict`、`noUnusedLocals`、`verbatimModuleSyntax`
 - **GitHub Pages base**：`vite.config.ts` 中默认 `CV_Presentation`，可通过环境变量覆盖（见部署章节）
-- **路由**：`src/main.tsx` 中 `HashRouter` 包裹 `<App />`
+- **路由**：`src/main.tsx` 中 `BrowserRouter` 包裹 `<App />`，basename 取自 `import.meta.env.BASE_URL`
 - **页面路径映射**：`src/utils/navigation.ts` 的 `PAGE_PATHS`
 - **页面切换同步**：`src/hooks/useRouteSync.ts`
 
@@ -182,7 +180,7 @@ CV_Presentation/
 鼠标悬停节点 → hoverNode(id) → Zustand → 节点高亮 + 跟随光标 Tooltip
 鼠标点击节点 → selectNode(id) → 详情面板 NodeDetailPanel 打开
 切换页面路由 → useRouteSync → activeSection → CameraRig 运镜 + 强调色 + HUD 读数
-首页节点列表 → hoverNode / selectNode → 3D 同步高亮
+首页顶点导航 → hoverNode / selectNode → 3D 同步高亮
 研究兴趣卡片 → hoverNode / selectNode → 3D 对应节点联动
 详情面板按钮 → navigate('/research') → 进入研究页面
 ```
@@ -200,10 +198,10 @@ DOF 仅 high 档开启且半分辨率；移动端默认 medium 并关闭 DOF。
 src/styles/
 ├─ index.css        # 入口，按顺序 @import
 ├─ base.css         # 设计令牌、重置、排版、页面容器、玻璃面板、按钮、标签
-├─ layout.css       # 导航、移动端抽屉、HUD、页面指示器、页脚
+├─ layout.css       # SideNav、HUD、页脚（旧导航样式保留但未渲染）
 ├─ components.css   # 3D 控制台、节点详情、Tooltip、启动加载层
 ├─ sections.css     # 首页 hero、简介、学习兴趣、论文、项目、联系
-├─ pages.css        # 页面导览、学习原则、学习闭环、交流状态、翻页、404
+├─ pages.css        # 学习原则、学习闭环、交流状态、翻页、空状态、404
 └─ animations.css   # keyframes 与 prefers-reduced-motion
 ```
 
@@ -242,24 +240,25 @@ src/styles/
 
 **`useUIStore`（纯 UI）**
 
-`mobileNavOpen`、`bootProgress`、`booted`、`publicationTag`、`consoleOpen` 及对应 action。
+`bootProgress`、`booted`、`publicationTag`、`consoleOpen`、`sideNavOpen` 及对应 action。
 
-> 首次加载时 `useSceneStore` 会从 `window.location.hash` 推断当前页面，避免深链接先播放首页相机。
+> 首次加载时 `useSceneStore` 会从 `window.location.pathname` 推断当前页面，避免深链接先播放首页相机。
 > 高频数据（`pointer`、`scrollProgress`）仍以 `getState()` 在 `useFrame` 内读取。
 
 ### 交互清单
 
-1. 顶部导航 / 右侧页面指示器 / 首页导览卡片 / 页面底部翻页 → 路由跳转
-2. 页面切换 → 入场动画 + 滚动复位 + 相机运镜 + 导航高亮 + `document.title` 更新
-3. 浏览器前进 / 后退 → HashRouter 正常响应，页面与 3D 相机同步
-4. 3D 节点悬停 → 节点放大、光环增强、光标 Tooltip、页面光标变为 pointer
-5. 3D 节点点击 → 右侧（移动端底部）详情面板，ESC 或点击空白关闭
-6. 首屏节点列表 → 与 3D 场景双向联动
-7. 研究兴趣卡片 → 悬停预亮对应 3D 节点，点击打开详情
-8. 3D 控制台 → 自动旋转 / 后期处理 / 网格 / 质量档 / 重置
-9. 论文标签筛选（有论文数据时）→ `useUIStore.publicationTag` + AnimatePresence 列表过渡
-10. 启动加载层 → 等待 WebGL 就绪 + 自检日志进度，8 秒失败保护
-11. 鼠标视差、滚动纵深、自动旋转、扫描波纹等氛围动效
+1. 首页线框球周围的六个页面入口 / 首页内六格页面链接 / 子页面左侧导航 / 页面底部翻页 → 路由跳转
+2. 子页面左侧导航可展开 / 收起；桌面端展开时内容区自动右移，移动端为遮罩抽屉
+3. 页面切换 → 入场动画 + 滚动复位 + 相机运镜 + 导航高亮 + `document.title` 更新
+4. 浏览器前进 / 后退 → BrowserRouter 正常响应，页面与 3D 相机同步
+5. 3D 节点悬停 → 节点放大、光环增强、光标 Tooltip、页面光标变为 pointer
+6. 3D 节点点击 → 右侧（移动端底部）详情面板，ESC 或点击空白关闭
+7. 首页 3D 顶点导航 → hoverNode / selectNode → 3D 同步高亮
+8. 研究兴趣卡片 → 悬停预亮对应 3D 节点，点击打开详情
+9. 3D 控制台 → 自动旋转 / 后期处理 / 网格 / 质量档 / 重置
+10. 论文标签筛选（有论文数据时）→ `useUIStore.publicationTag` + AnimatePresence 列表过渡
+11. 启动加载层 → 等待 WebGL 就绪 + 自检日志进度，8 秒失败保护
+12. 鼠标视差、滚动纵深、自动旋转、扫描波纹等氛围动效
 
 ---
 
@@ -296,6 +295,10 @@ Copy-Item .env.production.example .env.production.local
 
 流程为：`npm ci` → `npm run build` → 上传 `dist` 为 Pages artifact → `actions/deploy-pages` 发布。
 构建时会把仓库名注入 `VITE_REPO_NAME`，自动得到 `/<repository>/` 的 base 路径。
+
+`vite.config.ts` 的 `github-pages-spa-fallback` 插件会在构建完成后把
+`dist/index.html` 复制为 `dist/404.html`。这样直接访问 `/CV_Presentation/about`
+时 GitHub Pages 返回 404.html，但浏览器会加载同一套 JS，由 BrowserRouter 渲染 About 页面。
 
 首次使用前，在仓库设置里切换 Pages 来源：
 
@@ -347,7 +350,7 @@ npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
 ```
 
 预览地址：`http://127.0.0.1:4173/CV_Presentation/`，页面路由为
-`http://127.0.0.1:4173/CV_Presentation/#/research` 等。
+`http://127.0.0.1:4173/CV_Presentation/research` 等（不带 `#`）。
 
 ### 5. 路由与静态资源 404 排查
 
@@ -355,7 +358,7 @@ npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
 | --- | --- | --- |
 | 页面白屏、`assets/*.js` 404 | base 与仓库名不一致 | 用 `VITE_REPO_NAME` / `VITE_BASE_PATH` 重新构建 |
 | 页面能开但样式丢失 | 浏览器缓存旧 HTML | 强制刷新 / 重新部署 |
-| 直接访问 `/about` 404 | HashRouter 的路由在 `#` 后面 | 使用 `/#/about`；若需要无 `#` 路径，改用 BrowserRouter 并提供 `404.html` 回退 |
+| 直接访问 `/about` 显示 404 状态但页面正常 | GitHub Pages 无 SPA 重写，由 `404.html` 回退 | 属于预期行为；如需 HTTP 200 需服务端重写或托管平台支持 |
 | `_` 开头目录 404 | Jekyll 忽略 | 确认 `dist/.nojekyll` 存在，部署命令带 `--dotfiles` |
 | 预览地址不对 | `vite preview` 使用生产 base | 访问 `http://127.0.0.1:4173/<repo>/` |
 | favicon 404 | 未复制 public 资源 | `npm run build` 时 Vite 会自动复制 `public/` 到 `dist/` |
@@ -438,12 +441,12 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 
 | 页面 | 开发环境 | 生产环境（GitHub Pages） |
 | --- | --- | --- |
-| 首页 | `http://localhost:5173/#/` | `https://<user>.github.io/<repo>/#/` |
-| 简介 | `http://localhost:5173/#/about` | `https://<user>.github.io/<repo>/#/about` |
-| 研究 | `http://localhost:5173/#/research` | `https://<user>.github.io/<repo>/#/research` |
-| 成果 | `http://localhost:5173/#/publications` | `https://<user>.github.io/<repo>/#/publications` |
-| 项目 | `http://localhost:5173/#/projects` | `https://<user>.github.io/<repo>/#/projects` |
-| 联系 | `http://localhost:5173/#/contact` | `https://<user>.github.io/<repo>/#/contact` |
+| 首页 | `http://localhost:5173/` | `https://<user>.github.io/<repo>/` |
+| 简介 | `http://localhost:5173/about` | `https://<user>.github.io/<repo>/about` |
+| 研究 | `http://localhost:5173/research` | `https://<user>.github.io/<repo>/research` |
+| 成果 | `http://localhost:5173/publications` | `https://<user>.github.io/<repo>/publications` |
+| 项目 | `http://localhost:5173/projects` | `https://<user>.github.io/<repo>/projects` |
+| 联系 | `http://localhost:5173/contact` | `https://<user>.github.io/<repo>/contact` |
 
 ### 自定义入口速查
 
@@ -480,20 +483,20 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 
 | 断点 | 行为 |
 | --- | --- |
-| ≥ 1200px | 完整导航 + 右侧页面指示器 + HUD 侧边文字 |
-| 960–1200px | 导航收窄，页面指示器保留，隐藏 HUD 侧文字 |
-| ≤ 960px | 导航折叠为汉堡菜单，移动端抽屉 |
-| ≤ 900px | 首屏单列，简介单列，项目 2 列，导览/原则/流程重排 |
+| ≥ 1281px | 首页显示线框球周围的六个顶点入口；无顶部导航栏、无右侧指示器；子页面左侧导航展开并右移内容 |
+| 1024–1280px | 子页面左侧导航保持展开；首页六格页面链接 |
+| ≤ 1023px | 子页面左侧导航变为遮罩抽屉，收起时左上角显示 MENU 按钮 |
+| ≤ 900px | 首屏单列，简介单列，项目 2 列，原则/流程重排 |
 | ≤ 768px | 项目/研究单列，内容区单列，3D 相机拉远，节点详情改为底部面板 |
-| ≤ 640px | 导览、原则、流程单列，翻页导航紧凑 |
+| ≤ 640px | 原则、流程单列，翻页导航紧凑 |
 | ≤ 520px | 按钮全宽、标签换行、隐藏品牌副标题 |
 
 ---
 
 ## 已知限制
 
-- HashRouter 的路由在 `#` 之后，直接访问 `/about` 会 404；导航与分享链接请使用 `/#/about`。
-- 3D 悬停依赖鼠标（`hover: hover`）；移动端通过首页节点列表 / 研究兴趣卡片点击打开详情。
+- BrowserRouter 的深链接在 GitHub Pages 上由 `404.html` 回退渲染，HTTP 状态码为 404 但页面内容正常；如需严格 200，需要服务端重写或支持 SPA fallback 的托管平台。
+- 3D 悬停依赖鼠标（`hover: hover`）；移动端通过首页页面链接 / 研究兴趣卡片点击打开详情。
 - 节点详情面板是轻量展示层，未做完整焦点陷阱；如需无障碍弹窗可接入 `@reach/dialog` 等。
 - 联系页 Email 与 GitHub 已可用；Google Scholar / CV 显示为「敬请期待」。
 - 首页不展示姓名、照片、学校、邮箱等个人资料，这些信息集中在「关于我」页。
