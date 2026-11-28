@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react';
-import { profile } from '@/data/mock';
-import { PlaceholderText } from '@/utils/placeholders';
 
 export function Footer(): ReactNode {
   const year = new Date().getFullYear();
@@ -13,15 +11,13 @@ export function Footer(): ReactNode {
             ◇
           </span>
           <div>
-            <p className="footer__name">
-              <PlaceholderText text={profile.name} />
-            </p>
-            <p className="footer__role">{profile.role}</p>
+            <p className="footer__name">EMBODIED / LAB</p>
+            <p className="footer__role">UNDERGRADUATE PORTFOLIO</p>
           </div>
         </div>
 
         <p className="footer__note">
-          MOCK DATA · 内容替换入口 <code>src/data/mock</code>
+          CONTENT UPDATED · 未提供的信息标注为「敬请期待」
         </p>
 
         <p className="footer__copy">

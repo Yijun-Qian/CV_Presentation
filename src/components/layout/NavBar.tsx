@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NAV_ITEMS } from '@/config/sections';
-import { profile } from '@/data/mock';
 import { useUIStore } from '@/store';
 import { cx } from '@/utils/format';
 import { pageIdFromPath, pagePath } from '@/utils/navigation';
@@ -56,7 +55,7 @@ export function NavBar(): ReactNode {
               <span className="brand__name">
                 EMBODIED<span className="brand__slash">/</span>LAB
               </span>
-              <span className="brand__sub">RESEARCH PORTFOLIO</span>
+              <span className="brand__sub">UNDERGRADUATE PORTFOLIO</span>
             </span>
           </Link>
 
@@ -124,7 +123,7 @@ export function NavBar(): ReactNode {
               ))}
             </nav>
             <div className="mobile-nav__foot">
-              <span>{profile.role}</span>
+              <span>UNDERGRADUATE · EMBODIED INTELLIGENCE</span>
               <span>
                 {activeId ? `CURRENT / ${activeId.toUpperCase()}` : 'SIGNAL LOST'} · BLUE
                 PROTOCOL · 2026

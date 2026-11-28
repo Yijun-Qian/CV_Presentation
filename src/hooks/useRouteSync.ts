@@ -8,7 +8,6 @@
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '@/config/sections';
-import { profile } from '@/data/mock';
 import { useSceneStore, useUIStore } from '@/store';
 import { pageIdFromPath } from '@/utils/navigation';
 
@@ -29,10 +28,9 @@ export function useRouteSync(): void {
     const item = page
       ? NAV_ITEMS.find((navItem) => navItem.id === page)
       : undefined;
-    const displayName = profile.name.replace(/[{}]/g, '');
     document.title = item
-      ? `${item.label} · ${displayName} | Embodied Intelligence`
-      : `页面未找到 · ${displayName}`;
+      ? `${item.label} · 具身智能本科学习主页`
+      : '页面未找到 · 具身智能本科学习主页';
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [pathname]);

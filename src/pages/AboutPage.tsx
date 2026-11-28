@@ -3,7 +3,6 @@ import { profile } from '@/data/mock';
 import { PageFrame } from '@/components/ui/PageFrame';
 import { Reveal } from '@/components/ui/Reveal';
 import { Tag } from '@/components/ui/Tag';
-import { PlaceholderText } from '@/utils/placeholders';
 
 export function AboutPage(): ReactNode {
   return (
@@ -11,20 +10,35 @@ export function AboutPage(): ReactNode {
       id="about"
       index="02"
       eyebrow="ABOUT / PROFILE"
-      title="研究简介"
-      description="研究兴趣、方法与合作背景。正文与身份字段均为 mock / 占位内容，可在 src/data/mock/profile.ts 中替换。"
+      title="关于我"
+      description="华中科技大学大二本科生，生物科学（中外）背景，对具身智能保持长期好奇。以下是我的个人背景、联系方式与学习原则。"
     >
       <div className="about-grid">
-        <Reveal className="about__bio surface">
+        <Reveal className="about__portrait-card surface">
+          <figure className="about__photo">
+            <img
+              src={profile.avatarUrl}
+              alt={`${profile.name}的照片`}
+              loading="lazy"
+            />
+            <figcaption>
+              <span>{profile.latinName}</span>
+              <span>UNDERGRADUATE · 2026</span>
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <Reveal className="about__bio surface" delay={0.04}>
           <p className="panel-kicker">ABSTRACT / 摘要</p>
+          <p className="about__lead">{profile.tagline}</p>
           {profile.bio.map((paragraph) => (
             <p key={paragraph} className="about__paragraph">
-              <PlaceholderText text={paragraph} />
+              {paragraph}
             </p>
           ))}
 
           <div className="about__keywords">
-            <p className="panel-kicker">KEYWORDS / 研究关键词</p>
+            <p className="panel-kicker">KEYWORDS / 关键词</p>
             <div className="tag-row">
               {profile.keywords.map((keyword) => (
                 <Tag key={keyword} tone="accent">
@@ -39,44 +53,46 @@ export function AboutPage(): ReactNode {
           <p className="panel-kicker">IDENTITY / 身份信息</p>
           <dl className="fact-list">
             <div>
-              <dt>AFFILIATION</dt>
+              <dt>STAGE / 阶段</dt>
+              <dd>{profile.stage}</dd>
+            </div>
+            <div>
+              <dt>MAJOR / 专业</dt>
+              <dd>{profile.major}</dd>
+            </div>
+            <div>
+              <dt>RESEARCH INTEREST / 兴趣</dt>
+              <dd>具身智能</dd>
+            </div>
+            <div>
+              <dt>AFFILIATION / 学校</dt>
+              <dd>{profile.affiliation}</dd>
+            </div>
+            <div>
+              <dt>EMAIL / 邮箱</dt>
               <dd>
-                <PlaceholderText text={profile.affiliation} />
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </dd>
             </div>
             <div>
-              <dt>LABORATORY</dt>
-              <dd>
-                <PlaceholderText text={profile.lab} />
-              </dd>
-            </div>
-            <div>
-              <dt>LOCATION</dt>
-              <dd>
-                <PlaceholderText text={profile.location} />
-              </dd>
-            </div>
-            <div>
-              <dt>POSITION</dt>
-              <dd>{profile.role}</dd>
+              <dt>LOCATION / 所在地</dt>
+              <dd>{profile.location}</dd>
             </div>
           </dl>
 
           <div className="about__focus">
             <div className="about__focus-head">
-              <span className="panel-kicker">CURRENT FOCUS</span>
+              <span className="panel-kicker">CURRENT FOCUS / 当前关注</span>
               <span className="about__focus-pulse" aria-hidden="true" />
             </div>
             <p>
-              面向非结构化环境的具身操作：多模态表征、长程任务分解与安全的人机协同。
+              补充数学、编程与机器人基础，阅读具身智能相关文献，并尝试在仿真环境中完成入门实验。
             </p>
-            <div className="focus-meter">
-              <span style={{ width: '72%' }} />
+            <div className="tag-row">
+              <Tag>基础课程</Tag>
+              <Tag>文献阅读</Tag>
+              <Tag>仿真练习</Tag>
             </div>
-            <p className="focus-meter__label">
-              <span>RESEARCH READINESS</span>
-              <span>72%</span>
-            </p>
           </div>
         </Reveal>
       </div>
@@ -84,11 +100,11 @@ export function AboutPage(): ReactNode {
       <section className="principles-section">
         <div className="block-head">
           <div>
-            <p className="panel-kicker">PRINCIPLES / 研究原则</p>
-            <h3 className="block-title">我如何做研究</h3>
+            <p className="panel-kicker">LEARNING PRINCIPLES / 学习原则</p>
+            <h3 className="block-title">我如何学习</h3>
           </div>
           <p className="block-desc">
-            三条长期坚持的研究原则，决定了问题选择、实验设计与系统落地方式。
+            现阶段的三条学习原则。先把过程走扎实，再谈更远的目标。
           </p>
         </div>
 

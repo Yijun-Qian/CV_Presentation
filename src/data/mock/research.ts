@@ -1,40 +1,40 @@
 /**
- * 研究方向 Mock 数据
+ * 研究兴趣 / 学习路线
  * ------------------------------------------------------------
- * 每个方向对应一张研究卡片，并可在 3D 神经图中被强调。
- * 新增方向时同步补充 `sceneNodes` / `sceneEdges` 即可获得 3D 节点。
+ * 目前是入门阶段的兴趣方向，不代表已完成的研究成果。
+ * 每个方向对应一张卡片，并可在 3D 神经图中被强调。
  */
 import type { ResearchDirection, ResearchPipelineStep } from '@/types';
 
-/** 研究流程：从问题定义到实机部署的四个阶段 */
+/** 学习闭环：从补基础到记录复盘 */
 export const researchPipeline: ResearchPipelineStep[] = [
   {
     id: 'pipeline-01',
     step: 'STEP 01',
-    title: '问题建模',
+    title: '补基础',
     description:
-      '把真实任务拆解为可观测状态、动作空间与评价指标，明确失败边界与安全约束。',
+      '从数学、Python 编程与机器人学导论开始，建立理解具身智能所需的基础概念。',
   },
   {
     id: 'pipeline-02',
     step: 'STEP 02',
-    title: '多模态数据',
+    title: '读文献',
     description:
-      '同步采集视觉、触觉、本体状态与人类示教，构建可检索、可复用的数据闭环。',
+      '阅读具身智能、机器人学习与多模态感知的综述和经典论文，整理问题与方法脉络。',
   },
   {
     id: 'pipeline-03',
     step: 'STEP 03',
-    title: '策略学习',
+    title: '做实验',
     description:
-      '在仿真中大规模预训练，结合离线数据与在线交互持续微调策略网络。',
+      '在仿真环境中复现简单任务，尝试把学到的概念写成可运行的最小示例。',
   },
   {
     id: 'pipeline-04',
     step: 'STEP 04',
-    title: '实机验证',
+    title: '写记录',
     description:
-      '在真实机器人上评估成功率、泛化性与人机干预频率，并回流失败案例。',
+      '记录实验现象、失败原因与下一步计划，让学习过程可复盘，也方便之后补充成果。',
   },
 ];
 
@@ -42,42 +42,42 @@ export const researchDirections: ResearchDirection[] = [
   {
     id: 'perception',
     code: 'R-01',
-    title: '多模态具身感知',
-    subtitle: 'Multimodal Embodied Perception',
+    title: '具身智能与机器人学习',
+    subtitle: 'Embodied AI & Robot Learning',
     description:
-      '融合视觉、触觉与本体感知信号，构建面向真实操作任务的统一表征，让智能体在遮挡、光照变化与接触不确定性下仍能稳定理解环境。',
-    keywords: ['触觉融合', '主动感知', '统一表征'],
+      '我希望理解智能体如何通过感知与行动在物理世界中学习。目前从模仿学习、强化学习的基础概念入手，尝试在仿真环境中复现简单任务。',
+    keywords: ['模仿学习', '强化学习', '仿真练习'],
     metrics: [
-      { label: '融合模态', value: '06' },
-      { label: '推理频率', value: '120 Hz' },
+      { label: '当前阶段', value: '入门' },
+      { label: '关注问题', value: '感知—行动' },
     ],
     icon: 'perception',
   },
   {
     id: 'vla',
     code: 'R-02',
-    title: '视觉-语言-动作策略',
-    subtitle: 'Vision-Language-Action Policies',
+    title: '视觉-语言-动作模型',
+    subtitle: 'Vision-Language-Action Models',
     description:
-      '研究把自然语言指令、视觉观测与低层动作空间对齐的端到端策略，探索数据高效的预训练与跨任务泛化能力。',
-    keywords: ['VLA', '指令跟随', '长程任务'],
+      '对 VLA 模型如何把语言指令、视觉观测与机器人动作对齐很感兴趣，正在阅读相关综述与开源实现，理解其基本结构。',
+    keywords: ['VLA', '多模态', '指令跟随'],
     metrics: [
-      { label: '动作维度', value: '14 DoF' },
-      { label: '任务泛化', value: '+38%' },
+      { label: '当前进度', value: '文献阅读' },
+      { label: '下一步', value: '仿真复现' },
     ],
     icon: 'control',
   },
   {
     id: 'sim2real',
     code: 'R-03',
-    title: '仿真到现实迁移',
-    subtitle: 'Sim-to-Real Transfer',
+    title: '仿真与真实世界',
+    subtitle: 'Simulation & Sim-to-Real',
     description:
-      '通过域随机化、可微仿真与在线自适应缩小虚实差距，把大规模仿真中习得的技能可靠地部署到真实机器人平台。',
-    keywords: ['域随机化', '可微仿真', '在线自适应'],
+      '想了解仿真环境如何帮助机器人学习，以及仿真中习得的策略在真实世界中会遇到哪些差距。现阶段以熟悉物理引擎和任务设计为主。',
+    keywords: ['MuJoCo', 'Isaac Sim', 'Sim2Real'],
     metrics: [
-      { label: '迁移成功率', value: '86%' },
-      { label: '并行环境', value: '4K' },
+      { label: '学习方式', value: '仿真练习' },
+      { label: '关注点', value: '虚实差距' },
     ],
     icon: 'learning',
   },
@@ -87,11 +87,11 @@ export const researchDirections: ResearchDirection[] = [
     title: '人机协同与安全',
     subtitle: 'Human-Robot Collaboration',
     description:
-      '面向共享工作空间的人机协作，研究意图预测、可解释决策与安全约束下的运动规划，让机器人行为可预期、可干预。',
-    keywords: ['意图预测', '安全约束', '可解释性'],
+      '关注机器人在与人共享空间时的安全与可解释性，希望从人机交互、意图理解与安全约束的基础知识开始了解。',
+    keywords: ['人机交互', '安全约束', '可解释性'],
     metrics: [
-      { label: '响应延迟', value: '< 80 ms' },
-      { label: '安全干预', value: '3 层' },
+      { label: '学习阶段', value: '概念' },
+      { label: '关注重点', value: '安全 / 可解释' },
     ],
     icon: 'collaboration',
   },

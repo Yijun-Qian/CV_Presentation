@@ -1,15 +1,15 @@
-# CV Presentation · 具身智能科研展示站
+# CV Presentation · 钱奕钧的个人主页
 
-蓝色科研风 / 未来感的个人科研作品集**静态站点骨架**，面向 GitHub Pages 部署。
+蓝色科研风 / 未来感的本科学习主页，面向 GitHub Pages 部署。
 采用 **多页面 + 固定 3D 背景**的结构：内容按主题拆分为 6 个路由页面，3D 场景在页面切换时持续存在并平滑运镜。
 
-当前版本只实现框架、视觉与交互，所有个人信息与成果内容均来自 `src/data/mock/` 的示例数据（mock）与语义化占位符。
+内容已按 `docs/personal_information.md` 更新：姓名、本科阶段与专业为真实信息；尚未提供的单位、联系方式、论文与项目统一显示为「敬请期待」。
 
 > 技术栈：Vite 7 + React 19 + TypeScript 5.9 + Zustand 5 + React Router 7 + React Three Fiber 9 + drei + postprocessing + framer-motion
 
 ![首页预览](docs/preview.jpg)
 
-> 预览：首页、抽象智能体线框、神经节点面板与页面导览（内容均为示例数据）。
+> 预览：首页主题欢迎页、3D 概念节点与页面导览；个人资料集中在「关于我」页。
 
 ---
 
@@ -39,7 +39,7 @@
 | 3D 主题 | 抽象智能体线框 + 神经节点网络 + 粒子星云 + 空间网格 + 地面扫描波，全部程序化几何体，无外部模型/贴图依赖 |
 | 状态管理 | `useSceneStore` 管理 3D 与跨页交互，`useUIStore` 管理纯 UI；高频数据在 `useFrame` 中通过 `getState()` 读取 |
 | 内容与视图 | 内容集中在 `src/data/mock/*`，页面只消费类型化数据；替换真实信息不需要改组件 |
-| 部署 | `base` 由仓库名/环境变量计算，`gh-pages` 发布 `dist`，`public/.nojekyll` 防止 Jekyll 处理静态资源 |
+| 部署 | GitHub Actions 构建 `dist` 并发布 Pages（同时保留 `gh-pages` 本地发布脚本） |
 | 视觉 | 深空蓝背景 + 冰蓝强调色 + 玻璃面板 + 等宽字体 HUD；CSS 变量分层，未引入 Tailwind |
 
 ---
@@ -48,12 +48,12 @@
 
 | 路由 | 页面 | 主要内容 |
 | --- | --- | --- |
-| `/` | 首页 | 定位、统计、3D 节点入口、页面导览 |
-| `/about` | 简介 | 摘要、研究关键词、身份信息、研究原则 |
-| `/research` | 研究 | 四个研究方向 + 从问题到实机的流程 |
-| `/publications` | 成果 | 标签筛选 + 论文列表 |
-| `/projects` | 项目 | 实验平台 / 硬件 / 开源工程卡片 |
-| `/contact` | 联系 | 联系方式、合作形式、行动入口 |
+| `/` | 首页 | 主题欢迎页、3D 概念节点、页面导览（不展示个人资料） |
+| `/about` | 简介 | 姓名、照片、学校、邮箱、身份信息、学习原则 |
+| `/research` | 研究 | 具身智能相关的学习兴趣 + 入门学习路线 |
+| `/publications` | 成果 | 暂无发表，「敬请期待」空状态 |
+| `/projects` | 项目 | 暂无公开项目，「敬请期待」空状态 |
+| `/contact` | 联系 | GitHub、交流形式、待补充联系方式 |
 | `*` | 404 | 未匹配路由的降级页面 |
 
 页面底部有「上一页 / 下一页」导航，顶部导航与右侧页面指示器均基于当前路由高亮。
@@ -83,12 +83,16 @@ npm run dev
 
 ```text
 CV_Presentation/
-├─ index.html                     # HTML 入口（SEO / favicon / 标题占位符）
+├─ .github/
+│  └─ workflows/deploy.yml        # GitHub Actions 构建 + 发布 Pages
+├─ index.html                     # HTML 入口（SEO / favicon / 页面标题）
 ├─ vite.config.ts                 # base 路径、@ 别名、构建配置
 ├─ tsconfig.json                  # 项目引用
 ├─ tsconfig.app.json              # 应用侧严格类型配置
 ├─ tsconfig.node.json             # vite.config.ts 的类型配置
 ├─ .env.production.example        # GitHub Pages base 覆盖示例
+├─ images/
+│  └─ individual_photo.jpg         # 个人照片（由 profile.ts 引入并打包）
 ├─ public/
 │  ├─ .nojekyll                   # GitHub Pages 必需
 │  └─ favicon.svg
@@ -101,12 +105,12 @@ CV_Presentation/
 │  │  └─ index.ts
 │  ├─ config/
 │  │  └─ sections.ts              # 导航项、每页相机位姿、质量档位
-│  ├─ data/mock/                  # ★ 所有示例内容（替换入口）
-│  │  ├─ profile.ts               # 个人信息、研究原则、合作形式
-│  │  ├─ research.ts              # 研究方向、研究流程
-│  │  ├─ publications.ts          # 论文
-│  │  ├─ projects.ts              # 项目
-│  │  ├─ scene.ts                 # 3D 节点 / 连线数据
+│  ├─ data/mock/                  # ★ 站点内容数据
+│  │  ├─ profile.ts               # 个人资料、照片、学习原则、交流形式
+│  │  ├─ research.ts              # 学习兴趣、学习路线
+│  │  ├─ publications.ts          # 论文数据（当前为空，页面显示「敬请期待」）
+│  │  ├─ projects.ts              # 项目数据（当前为空，页面显示「敬请期待」）
+│  │  ├─ scene.ts                 # 3D 概念节点 / 连线数据
 │  │  └─ index.ts
 │  ├─ store/                      # Zustand
 │  │  ├─ useSceneStore.ts         # 3D 场景 / 跨页交互状态
@@ -140,7 +144,7 @@ CV_Presentation/
 │  │  └─ index.ts
 │  ├─ components/
 │  │  ├─ layout/                  # NavBar / PageRail / HudFrame / Footer
-│  │  └─ ui/                      # PageFrame / PageNav / Loading / Console / NodePanel …
+│  │  └─ ui/                      # PageFrame / PageNav / EmptyState / Loading / Console …
 │  ├─ styles/                     # base / layout / components / sections / pages / animations
 │  └─ utils/                      # 占位符渲染、页面路径、场景数据派生
 └─ package.json
@@ -179,7 +183,7 @@ CV_Presentation/
 鼠标点击节点 → selectNode(id) → 详情面板 NodeDetailPanel 打开
 切换页面路由 → useRouteSync → activeSection → CameraRig 运镜 + 强调色 + HUD 读数
 首页节点列表 → hoverNode / selectNode → 3D 同步高亮
-研究方向卡片 → hoverNode / selectNode → 3D 对应节点联动
+研究兴趣卡片 → hoverNode / selectNode → 3D 对应节点联动
 详情面板按钮 → navigate('/research') → 进入研究页面
 ```
 
@@ -198,8 +202,8 @@ src/styles/
 ├─ base.css         # 设计令牌、重置、排版、页面容器、玻璃面板、按钮、标签
 ├─ layout.css       # 导航、移动端抽屉、HUD、页面指示器、页脚
 ├─ components.css   # 3D 控制台、节点详情、Tooltip、启动加载层
-├─ sections.css     # 首页 hero、简介、研究方向、论文、项目、联系
-├─ pages.css        # 页面导览、研究原则、研究闭环、合作状态、翻页、404
+├─ sections.css     # 首页 hero、简介、学习兴趣、论文、项目、联系
+├─ pages.css        # 页面导览、学习原则、学习闭环、交流状态、翻页、404
 └─ animations.css   # keyframes 与 prefers-reduced-motion
 ```
 
@@ -251,9 +255,9 @@ src/styles/
 4. 3D 节点悬停 → 节点放大、光环增强、光标 Tooltip、页面光标变为 pointer
 5. 3D 节点点击 → 右侧（移动端底部）详情面板，ESC 或点击空白关闭
 6. 首屏节点列表 → 与 3D 场景双向联动
-7. 研究方向卡片 → 悬停预亮对应 3D 节点，点击打开详情
+7. 研究兴趣卡片 → 悬停预亮对应 3D 节点，点击打开详情
 8. 3D 控制台 → 自动旋转 / 后期处理 / 网格 / 质量档 / 重置
-9. 论文标签筛选 → `useUIStore.publicationTag` + AnimatePresence 列表过渡
+9. 论文标签筛选（有论文数据时）→ `useUIStore.publicationTag` + AnimatePresence 列表过渡
 10. 启动加载层 → 等待 WebGL 就绪 + 自检日志进度，8 秒失败保护
 11. 鼠标视差、滚动纵深、自动旋转、扫描波纹等氛围动效
 
@@ -283,7 +287,31 @@ Copy-Item .env.production.example .env.production.local
 
 > 用户站点（`https://<username>.github.io/`）或自定义域名：设置 `VITE_BASE_PATH=/`。
 
-### 2. package.json 部署脚本（已内置）
+### 2. GitHub Actions 自动部署（推荐，已内置）
+
+`/.github/workflows/deploy.yml` 会在以下时机自动发布：
+
+- 推送到 `main`
+- 在 **Actions → Deploy to GitHub Pages → Run workflow** 手动触发
+
+流程为：`npm ci` → `npm run build` → 上传 `dist` 为 Pages artifact → `actions/deploy-pages` 发布。
+构建时会把仓库名注入 `VITE_REPO_NAME`，自动得到 `/<repository>/` 的 base 路径。
+
+首次使用前，在仓库设置里切换 Pages 来源：
+
+1. 打开 **Settings → Pages**
+2. **Build and deployment → Source** 选择 **GitHub Actions**
+3. 推送 workflow 文件后，Actions 页面会出现 `Deploy to GitHub Pages` 工作流
+4. 如果第一次运行时 Pages 还没启用，启用后重新运行一次该 workflow 即可
+
+站点地址：`https://<username>.github.io/<repository>/`。
+
+> 绑定自定义域名或部署到用户站点时，把 workflow 中构建步骤的
+> `VITE_REPO_NAME` 换成 `VITE_BASE_PATH: /`。
+
+### 3. 备用方案：本地 gh-pages 发布
+
+如果不想用 Actions，也可以本地构建后发布到 `gh-pages` 分支：
 
 ```json
 {
@@ -296,31 +324,30 @@ Copy-Item .env.production.example .env.production.local
 }
 ```
 
-`--dotfiles` 用于把 `dist/.nojekyll` 一并发布，避免 GitHub Pages 的 Jekyll 处理导致资源异常。
+```bash
+npm run deploy
+```
 
-### 3. GitHub 仓库设置
+然后把 **Settings → Pages → Source** 改为 **Deploy from a branch**，
+分支选择 `gh-pages`、目录 `/ (root)`。
 
-1. 将代码推送到 GitHub（版本控制操作由你本人完成）。
-2. 在仓库 **Settings → Pages** 中：
-   - **Source** 选择 **Deploy from a branch**
-   - **Branch** 选择 `gh-pages`，目录选 `/ (root)`
-   - 保存
-3. 首次部署后等待 1–2 分钟，访问 `https://<username>.github.io/<repository>/`。
+`--dotfiles` 用于把 `dist/.nojekyll` 一并发布。若执行后远程仓库仍只有 `main`，
+说明 gh-pages 的推送没有完成（常见于 Git 凭据未配置或网络/代理问题），
+可检查命令输出的报错，或直接使用上面的 Actions 方案。
 
-### 4. 本地构建与部署触发命令
+> `npm run deploy` 是唯一会由脚本推送分支的命令；它只在你手动执行时运行。
+> GitHub Actions 也只会在你推送 `main` 后自动运行，不会在本地替你 commit / push。
+
+### 4. 本地构建与预览
 
 ```bash
 npm install
 npm run build      # 生成 dist/
 npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
-npm run deploy     # 由你手动执行：构建并发布到 gh-pages 分支
 ```
 
 预览地址：`http://127.0.0.1:4173/CV_Presentation/`，页面路由为
 `http://127.0.0.1:4173/CV_Presentation/#/research` 等。
-
-> 本项目不会自动执行 git commit / push。`npm run deploy` 由 gh-pages 完成发布，
-> 是否需要先提交源码由你自行决定。
 
 ### 5. 路由与静态资源 404 排查
 
@@ -337,45 +364,45 @@ npm run deploy     # 由你手动执行：构建并发布到 gh-pages 分支
 
 ## 占位内容规范
 
-### 渲染机制
+### 当前内容状态
 
-`src/utils/placeholders.tsx` 会把字符串中的 `{{TOKEN}}` 渲染为
-带虚线框的 `<TOKEN>` 样式（保留 `title` 提示），因此：
+站点已根据 `docs/personal_information.md` 与个人照片更新：
+
+| 内容 | 当前状态 | 维护位置 |
+| --- | --- | --- |
+| 姓名 / 英文名 / 本科阶段 / 专业 | 已填写，仅在关于页展示 | `src/data/mock/profile.ts` |
+| 个人照片 | 已使用，仅在关于页展示 | `profile.ts` 的 `avatarUrl` |
+| 学校 | 华中科技大学 | `profile.ts` |
+| 实验室 / 所在地 | 敬请期待 | `profile.ts` |
+| GitHub / Email | 已填写 | `profile.ts` |
+| Google Scholar / CV | 敬请期待 | `profile.ts` |
+| 论文 | 暂无，页面显示「敬请期待」 | `src/data/mock/publications.ts` |
+| 项目 | 暂无，页面显示「敬请期待」 | `src/data/mock/projects.ts` |
+| 学习兴趣 / 学习路线 | 已按入门阶段改写 | `src/data/mock/research.ts` |
+| 3D 概念节点说明 | 已按学习阶段改写 | `src/data/mock/scene.ts` |
+
+论文页与项目页使用统一的 `EmptyState` 组件展示「敬请期待」；
+当 `publications` / `projects` 数组重新加入数据后，原有列表 / 卡片会自动恢复显示。
+
+### 占位符渲染机制
+
+`src/utils/placeholders.tsx` 仍支持把字符串中的 `{{TOKEN}}` 渲染为
+带虚线框的 `<TOKEN>` 样式（保留 `title` 提示），便于后续再次使用模板：
 
 - 占位符在页面上**可见且好识别**，不会误以为是正式内容；
 - 替换时只需改成真实文本，无需改组件；
 - `href` 中包含占位符时，点击会被阻止，防止跳到无效地址。
 
-### 占位符清单
+当前真实资料中不再使用 token；未提供字段直接写「敬请期待」。
 
-| 占位符 | 位置 | 含义 |
-| --- | --- | --- |
-| `{{NAME}}` | `profile.ts` / `index.html` | 姓名 |
-| `{{LATIN_NAME}}` | `profile.ts` | 英文名 / 拼音 |
-| `{{AFFILIATION}}` | `profile.ts` | 单位 / 学校 |
-| `{{LAB_NAME}}` | `profile.ts` | 实验室 |
-| `{{LOCATION}}` | `profile.ts` | 所在地 |
-| `{{EMAIL}}` | `profile.ts` | 邮箱（同时用于 mailto） |
-| `{{GITHUB_USERNAME}}` | `profile.ts` | GitHub 用户名 |
-| `{{SCHOLAR_ID}}` | `profile.ts` | Google Scholar ID |
-| `{{CV_URL}}` | `profile.ts` | CV / PDF 链接 |
-| `{{CO_AUTHOR_1..4}}` / `{{ADVISOR}}` | `publications.ts` | 合作者 / 导师 |
-| `{{ARXIV_ID_01..06}}` | `publications.ts` | arXiv 编号 |
-| `{{REPO_01}}` / `{{PROJECT_PAGE_URL}}` / `{{VIDEO_URL}}` | `publications.ts` | 论文附带链接 |
-| `{{PROJECT_URL_01..03}}` | `projects.ts` | 项目主页 |
-| 由 token 生成 | 页面渲染 | 自动显示为带虚线框的 `<TOKEN>` 标签 |
+### 内容更新步骤
 
-> `profile.role / tagline / bio / researchPrinciples / availability / stats`、论文标题、
-> 项目描述、研究方向与流程文字等目前是 **语义合理的 mock 文案**，可直接改写为真实内容。
-
-### 内容替换步骤
-
-1. `src/data/mock/profile.ts`：姓名、单位、联系方式、简介、研究原则、合作形式、统计数字。
-2. `src/data/mock/research.ts`：研究方向、研究流程。
-3. `src/data/mock/publications.ts`：年份、会议、标题、作者、标签、状态、链接。
-4. `src/data/mock/projects.ts`：项目名称、描述、角色、技术栈、指标、链接。
-5. `src/data/mock/scene.ts`：3D 节点名称、描述、指标；如需增减节点，同步 `SCENE_EDGES` 与 `RESEARCH_NODE_LINK`（`ResearchPage.tsx`）。
-6. `index.html`：站点标题、SEO 与 `og:*`（当前含 `{{NAME}}`）。
+1. `src/data/mock/profile.ts`：补实验室、所在地、Scholar、CV 等资料，或更新简介与照片。
+2. `src/data/mock/publications.ts`：按 `Publication` 类型添加论文；数组非空后论文页自动显示列表与筛选。
+3. `src/data/mock/projects.ts`：按 `Project` 类型添加项目；数组非空后项目页自动显示卡片。
+4. `src/data/mock/research.ts`：随着学习推进更新研究兴趣与学习路线。
+5. `src/data/mock/scene.ts`：更新 3D 概念节点说明；如需增减节点，同步 `SCENE_EDGES` 与 `RESEARCH_NODE_LINK`（`ResearchPage.tsx`）。
+6. `index.html`：更新站点标题、SEO 与 `og:*`。
 
 ### 新增页面
 
@@ -423,8 +450,8 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 | 想改什么 | 去哪里 |
 | --- | --- |
 | 站点标题 / SEO | `index.html` |
-| 姓名 / 单位 / 联系方式 / 研究原则 / 合作形式 | `src/data/mock/profile.ts` |
-| 论文 / 项目 / 研究方向 / 流程 | `src/data/mock/publications.ts` / `projects.ts` / `research.ts` |
+| 姓名 / 照片 / 单位 / 联系方式 / 学习原则 / 交流形式 | `src/data/mock/profile.ts` |
+| 论文 / 项目 / 学习兴趣 / 学习路线 | `src/data/mock/publications.ts` / `projects.ts` / `research.ts` |
 | 3D 节点位置与文案 | `src/data/mock/scene.ts` |
 | 每个页面的相机角度 | `src/config/sections.ts` 的 `SECTION_SCENE` |
 | 导航顺序与名称 | `src/config/sections.ts` 的 `NAV_ITEMS` |
@@ -457,7 +484,7 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 | 960–1200px | 导航收窄，页面指示器保留，隐藏 HUD 侧文字 |
 | ≤ 960px | 导航折叠为汉堡菜单，移动端抽屉 |
 | ≤ 900px | 首屏单列，简介单列，项目 2 列，导览/原则/流程重排 |
-| ≤ 768px | 项目/研究单列，论文条目单列，3D 相机拉远，节点详情改为底部面板 |
+| ≤ 768px | 项目/研究单列，内容区单列，3D 相机拉远，节点详情改为底部面板 |
 | ≤ 640px | 导览、原则、流程单列，翻页导航紧凑 |
 | ≤ 520px | 按钮全宽、标签换行、隐藏品牌副标题 |
 
@@ -466,8 +493,10 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 ## 已知限制
 
 - HashRouter 的路由在 `#` 之后，直接访问 `/about` 会 404；导航与分享链接请使用 `/#/about`。
-- 3D 悬停依赖鼠标（`hover: hover`）；移动端通过首页节点列表 / 研究方向卡片点击打开详情。
+- 3D 悬停依赖鼠标（`hover: hover`）；移动端通过首页节点列表 / 研究兴趣卡片点击打开详情。
 - 节点详情面板是轻量展示层，未做完整焦点陷阱；如需无障碍弹窗可接入 `@reach/dialog` 等。
-- 占位符链接在替换前会被阻止跳转，这是有意为之；联系页的邮箱按钮在占位状态下不可用。
+- 联系页 Email 与 GitHub 已可用；Google Scholar / CV 显示为「敬请期待」。
+- 首页不展示姓名、照片、学校、邮箱等个人资料，这些信息集中在「关于我」页。
+- 论文与项目页面目前为「敬请期待」空状态，数据补入后会自动显示列表 / 卡片。
 - 首屏加载动画依赖 rAF；无头浏览器/后台标签页可能节流，正常浏览器不受影响。
 - `THREE.Clock` 的弃用 warning 来自 React Three Fiber / drei 内部，不影响构建与运行。

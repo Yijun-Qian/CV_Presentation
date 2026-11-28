@@ -1,18 +1,17 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { NAV_ITEMS } from '@/config/sections';
-import { profile, SCENE_NODES } from '@/data/mock';
+import { SCENE_NODES } from '@/data/mock';
 import { useSceneStore } from '@/store';
 import { cx } from '@/utils/format';
 import { pagePath } from '@/utils/navigation';
-import { PlaceholderText } from '@/utils/placeholders';
 import { NODE_KIND_COLOR } from '@/utils/scene';
 import { GlowButton } from '@/components/ui/GlowButton';
 import { PageNav } from '@/components/ui/PageNav';
 import { Reveal } from '@/components/ui/Reveal';
 import { StatusDot } from '@/components/ui/Tag';
 
-/** 首页：定位 + 3D 节点入口 + 页面导览 */
+/** 首页：主题欢迎页 + 3D 概念节点入口 + 页面导览，不展示个人资料 */
 export function HomePage(): ReactNode {
   const hoveredNodeId = useSceneStore((state) => state.hoveredNodeId);
   const selectedNodeId = useSceneStore((state) => state.selectedNodeId);
@@ -24,39 +23,45 @@ export function HomePage(): ReactNode {
           <p className="eyebrow hero__eyebrow">
             <span className="eyebrow__index">00</span>
             <span className="eyebrow__rule" aria-hidden="true" />
-            <span>EMBODIED INTELLIGENCE · RESEARCH PORTFOLIO</span>
+            <span>EMBODIED INTELLIGENCE · LEARNING PORTFOLIO</span>
           </p>
 
-          <h1 className="hero__name">
-            <PlaceholderText text={profile.name} />
-          </h1>
-          <p className="hero__latin">{profile.latinName}</p>
-          <p className="hero__role">{profile.role}</p>
-          <p className="hero__tagline">{profile.tagline}</p>
+          <h1 className="hero__title">具身智能</h1>
+          <p className="hero__title-en">EMBODIED INTELLIGENCE</p>
+
+          <p className="hero__lead">
+            一个关于具身智能的学习档案：从感知、决策到行动，记录基础、文献、实验与仍然存在的问题。
+          </p>
 
           <div className="hero__actions">
             <GlowButton
               to={pagePath('research')}
               icon={<span aria-hidden="true">→</span>}
             >
-              探索研究方向
+              探索学习兴趣
             </GlowButton>
             <GlowButton variant="ghost" to={pagePath('about')}>
               关于我
             </GlowButton>
           </div>
 
-          <dl className="hero__stats">
-            {profile.stats.map((stat) => (
-              <div key={stat.label} className="hero__stat">
-                <dt>{stat.label}</dt>
-                <dd>
-                  {stat.value}
-                  {stat.suffix ? <span>{stat.suffix}</span> : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="hero__outline" aria-hidden="true">
+            <span>
+              <b>01</b>
+              感知
+              <em>PERCEPTION</em>
+            </span>
+            <span>
+              <b>02</b>
+              决策
+              <em>DECISION</em>
+            </span>
+            <span>
+              <b>03</b>
+              行动
+              <em>ACTION</em>
+            </span>
+          </div>
 
           <div className="hero__scroll" aria-hidden="true">
             <span className="hero__scroll-line" />
@@ -68,7 +73,7 @@ export function HomePage(): ReactNode {
           <header className="panel-head">
             <div>
               <p className="panel-kicker">NEURAL NODE MAP</p>
-              <p className="panel-title">可交互节点</p>
+              <p className="panel-title">3D 概念节点</p>
             </div>
             <span className="panel-status">
               <StatusDot />
@@ -110,8 +115,8 @@ export function HomePage(): ReactNode {
           </ul>
 
           <footer className="panel-foot">
-            <span>悬停预亮 · 点击查看节点详情</span>
-            <span className="panel-foot__count">3D / LIVE</span>
+            <span>3D 概念图 · 点击查看节点说明</span>
+            <span className="panel-foot__count">CONCEPT / 3D</span>
           </footer>
         </Reveal>
       </div>

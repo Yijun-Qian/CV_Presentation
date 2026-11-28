@@ -19,9 +19,9 @@ export function ResearchPage(): ReactNode {
     <PageFrame
       id="research"
       index="03"
-      eyebrow="RESEARCH / DIRECTIONS"
-      title="研究方向"
-      description="四个长期关注的研究方向，以及从问题定义到实机部署的完整闭环。悬停卡片会预亮对应的 3D 节点，点击卡片可打开节点详情。"
+      eyebrow="RESEARCH / INTERESTS"
+      title="研究兴趣"
+      description="目前处于入门阶段，以下是我对具身智能相关方向的学习兴趣与路线，不代表已发表的研究成果。"
     >
       <div className="research-grid">
         {researchDirections.map((direction, index) => {
@@ -75,7 +75,7 @@ export function ResearchPage(): ReactNode {
 
                 <footer className="research-card__foot">
                   <span className="research-card__hint">
-                    联动节点 · {nodeId?.toUpperCase()}
+                    关联概念 · {nodeId?.toUpperCase()}
                   </span>
                   <span aria-hidden="true">→</span>
                 </footer>
@@ -88,11 +88,11 @@ export function ResearchPage(): ReactNode {
       <section className="pipeline-section">
         <div className="block-head">
           <div>
-            <p className="panel-kicker">RESEARCH LOOP / 研究闭环</p>
-            <h3 className="block-title">从问题到实机</h3>
+            <p className="panel-kicker">LEARNING LOOP / 学习闭环</p>
+            <h3 className="block-title">我的学习路线</h3>
           </div>
           <p className="block-desc">
-            每个方向都遵循相同的实验闭环：先定义可验证的问题，再用数据与仿真放大规模，最后回到真实机器人。
+            从补基础开始，通过读文献、做实验和写记录逐步推进。先把过程走完整，再寻找真正感兴趣的具体问题。
           </p>
         </div>
 

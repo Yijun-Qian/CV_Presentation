@@ -1,85 +1,83 @@
 /**
- * 个人信息 Mock 数据
+ * 个人信息
  * ------------------------------------------------------------
- * ⚠️ 所有 `{{...}}` 均为语义化占位符，替换时保持花括号内的命名一致即可。
- * 其余文字为示例内容（mock），可直接改写为真实简介。
+ * 姓名 / 学校 / 邮箱等未提供的字段统一写「敬请期待」，
+ * 后续补充真实信息时直接改这里即可。
  */
 import type { Profile } from '@/types';
+import avatarImage from '../../../images/individual_photo.jpg';
 
 export const profile: Profile = {
-  name: '{{NAME}}',
-  latinName: '{{LATIN_NAME}}',
-  role: '具身智能研究者 · Embodied AI Researcher',
-  affiliation: '{{AFFILIATION}}',
-  lab: '{{LAB_NAME}}',
-  location: '{{LOCATION}}',
-  tagline: '让智能体在真实物理世界中感知、推理与行动。',
+  name: '钱奕钧',
+  latinName: 'Yijun QIAN',
+  stage: '大二本科生',
+  major: '生物科学（中外）',
+  affiliation: '华中科技大学',
+  lab: '敬请期待',
+  location: '敬请期待',
+  email: 'u202513355@hust.edu.cn',
+  avatarUrl: avatarImage,
+  tagline: '从生物科学出发，正在学习智能体如何感知世界、做出决策并采取行动。',
   bio: [
-    '我关注具身智能（Embodied Intelligence）中的感知—决策闭环：让机器人在非结构化环境里理解多模态信号、形成可执行的策略，并在真实物理约束下持续学习。',
-    '当前的研究兴趣集中在视觉—语言—动作模型、触觉与本体感知融合，以及从仿真到现实的策略迁移。以下文字与数据均为示例，可在 src/data/mock 中直接替换。',
+    '我是钱奕钧，华中科技大学大二本科生，专业为生物科学（中外）。我对具身智能（Embodied Intelligence）很感兴趣，尤其好奇生物体的感知—行动机制如何启发机器人在真实世界中的学习与决策。',
+    '现阶段我主要在补充数学、编程与机器人相关基础，通过课程、文献阅读和仿真练习逐步理解具身智能系统。网站会持续更新，论文与项目成果将在有进展后补充。',
   ],
   keywords: [
     '具身智能',
-    '视觉-语言-动作模型',
+    '机器人学习',
     '多模态感知',
     '强化学习',
-    'Sim2Real',
-    '人机协同',
+    'Python',
+    '生物科学',
   ],
   researchPrinciples: [
     {
       id: 'principle-01',
-      title: '物理世界优先',
+      title: '先补基础',
       description:
-        '研究问题来自真实机器人平台，评价指标以实机任务成功率、鲁棒性与安全性为准，而不是只停留在仿真榜单。',
+        '数学、编程与机器人学是理解具身智能的前提。现阶段先把基础打牢，再逐步进入具体问题。',
     },
     {
       id: 'principle-02',
-      title: '数据闭环',
+      title: '动手验证',
       description:
-        '让示教、仿真与在线交互形成持续的数据回流，把每一次失败都转化为下一轮策略改进的监督信号。',
+        '看过的概念尽量用代码或仿真复现一次；哪怕只是很小的实验，也比停留在阅读更有帮助。',
     },
     {
       id: 'principle-03',
-      title: '可解释与可干预',
+      title: '坦诚记录',
       description:
-        '在人机共享空间中，智能体的决策需要可追溯、可预测，并允许人类在关键节点安全接管。',
+        '记录学到什么、卡在哪里、下一步准备怎么做。这个网站也是学习过程的一部分。',
     },
   ],
-  availability: ['博士后研究', '联合研究项目', '开源协作', '学术访问'],
-  stats: [
-    { label: '发表论文', value: '12', suffix: '篇' },
-    { label: '开源项目', value: '06', suffix: '' },
-    { label: '累计引用', value: '320', suffix: '+' },
-    { label: '合作实验室', value: '04', suffix: '' },
-  ],
+  availability: ['学习交流', '开源协作', '课程项目', '学术入门'],
   contacts: [
     {
       id: 'mail',
       label: 'Email',
-      value: '{{EMAIL}}',
-      href: 'mailto:{{EMAIL}}',
+      value: 'u202513355@hust.edu.cn',
+      href: 'mailto:u202513355@hust.edu.cn',
       icon: 'mail',
     },
     {
       id: 'github',
       label: 'GitHub',
-      value: '{{GITHUB_USERNAME}}',
-      href: 'https://github.com/{{GITHUB_USERNAME}}',
+      value: 'Yijun-Qian',
+      href: 'https://github.com/Yijun-Qian',
       icon: 'github',
     },
     {
       id: 'scholar',
       label: 'Google Scholar',
-      value: '{{SCHOLAR_ID}}',
-      href: 'https://scholar.google.com/citations?user={{SCHOLAR_ID}}',
+      value: '敬请期待',
+      href: '',
       icon: 'scholar',
     },
     {
       id: 'cv',
       label: 'Curriculum Vitae',
-      value: 'PDF · CV',
-      href: '{{CV_URL}}',
+      value: '敬请期待',
+      href: '',
       icon: 'cv',
     },
   ],

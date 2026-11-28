@@ -14,7 +14,6 @@ export type {
   ResearchPipelineStep,
   ResearchPrinciple,
   SectionId,
-  StatItem,
 } from './content';
 
 export type {

@@ -59,30 +59,33 @@ export interface ContactLink {
   icon: ContactIcon;
 }
 
-/** 首屏统计数字 */
-export interface StatItem {
-  label: string;
-  value: string;
-  suffix?: string;
-}
-
-/** 个人信息（占位符集中在 mock 数据中） */
+/** 个人信息（真实信息 + 待补充字段） */
 export interface Profile {
-  /** 姓名占位符，如 `{{NAME}}` */
+  /** 姓名 */
   name: string;
+  /** 英文名 / 拼音 */
   latinName: string;
-  role: string;
+  /** 当前阶段，如「大二本科生」 */
+  stage: string;
+  /** 专业背景 */
+  major: string;
+  /** 单位 / 学校 */
   affiliation: string;
+  /** 实验室；未提供时显示「敬请期待」 */
   lab: string;
+  /** 所在地；未提供时显示「敬请期待」 */
   location: string;
+  /** 邮箱 */
+  email: string;
+  /** 个人照片（Vite 资源导入后的 URL） */
+  avatarUrl: string;
   tagline: string;
   bio: string[];
   keywords: string[];
-  /** 研究原则（关于页） */
+  /** 学习 / 研究原则（关于页） */
   researchPrinciples: ResearchPrinciple[];
   /** 开放的合作形式（联系页） */
   availability: string[];
-  stats: StatItem[];
   contacts: ContactLink[];
 }
 

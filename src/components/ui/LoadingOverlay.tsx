@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { profile } from '@/data/mock';
 import { useUIStore } from '@/store';
 
 const BOOT_STEPS = [
@@ -41,8 +40,8 @@ export function LoadingOverlay(): ReactNode {
                 <span className="boot__mark-core" />
               </span>
               <div>
-                <p className="boot__eyebrow">EMBODIED INTELLIGENCE · PORTFOLIO</p>
-                <h1 className="boot__title">{profile.name.replace(/[{}]/g, '')}</h1>
+                <p className="boot__eyebrow">LEARNING PORTFOLIO · BLUE PROTOCOL</p>
+                <h1 className="boot__title">EMBODIED INTELLIGENCE</h1>
               </div>
             </div>
 
