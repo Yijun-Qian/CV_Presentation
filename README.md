@@ -357,6 +357,8 @@ npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
 | 页面白屏、`assets/*.js` 404 | base 与仓库名不一致 | 用 `VITE_REPO_NAME` / `VITE_BASE_PATH` 重新构建 |
+| 页面只显示空白或源码、图片不显示、HTML 中出现 `/src/main.tsx` | Pages Source 仍是 **Deploy from a branch / main**，浏览器直接拿到了未构建的源码 | 到 Settings → Pages 把 Source 改为 **GitHub Actions**，然后重跑 `Deploy to GitHub Pages` |
+| 图片 404 | 部署的是旧构建或未构建的源码；照片没有进入 artifact | 确认构建后有 `dist/assets/individual_photo-*.jpg`，并使用 GitHub Actions 部署 |
 | 页面能开但样式丢失 | 浏览器缓存旧 HTML | 强制刷新 / 重新部署 |
 | 直接访问 `/about` 显示 404 状态但页面正常 | GitHub Pages 无 SPA 重写，由 `404.html` 回退 | 属于预期行为；如需 HTTP 200 需服务端重写或托管平台支持 |
 | `_` 开头目录 404 | Jekyll 忽略 | 确认 `dist/.nojekyll` 存在，部署命令带 `--dotfiles` |
@@ -374,7 +376,7 @@ npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
 | 内容 | 当前状态 | 维护位置 |
 | --- | --- | --- |
 | 姓名 / 英文名 / 本科阶段 / 专业 | 已填写，仅在关于页展示 | `src/data/mock/profile.ts` |
-| 个人照片 | 已使用，仅在关于页展示 | `profile.ts` 的 `avatarUrl` |
+| 个人照片 | 已通过 Vite 从 `images/individual_photo.jpg` 导入，仅在关于页展示 | `profile.ts` 的 `avatarUrl` |
 | 学校 | 华中科技大学 | `profile.ts` |
 | 实验室 / 所在地 | 敬请期待 | `profile.ts` |
 | GitHub / Email | 已填写 | `profile.ts` |

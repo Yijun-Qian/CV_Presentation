@@ -5,6 +5,7 @@
  * 后续补充真实信息时直接改这里即可。
  */
 import type { Profile } from '@/types';
+// 直接引用仓库根目录 images/ 里的照片；Vite 构建时会输出到 dist/assets/ 并带 hash
 import avatarImage from '../../../images/individual_photo.jpg';
 
 export const profile: Profile = {
