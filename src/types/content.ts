@@ -14,7 +14,7 @@ export type SectionId =
   | 'projects'
   | 'contact';
 
-/** 顶部导航项 / 页面元信息 */
+/** 页面元信息（侧边导航 / 3D 标签共用） */
 export interface NavItem {
   id: SectionId;
   /** 中文短标签 */
@@ -23,8 +23,6 @@ export interface NavItem {
   en: string;
   /** 序号，如 "01" */
   index: string;
-  /** 首页入口卡片使用的一句话简介 */
-  summary: string;
 }
 
 /** 研究原则（简介页） */

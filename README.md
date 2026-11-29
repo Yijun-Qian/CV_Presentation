@@ -3,7 +3,7 @@
 蓝色科研风 / 未来感的本科学习主页，面向 GitHub Pages 部署。
 采用 **多页面 + 固定 3D 背景**的结构：内容按主题拆分为 6 个路由页面，3D 场景在页面切换时持续存在并平滑运镜。
 
-内容已按 `docs/personal_information.md` 更新：姓名、本科阶段与专业为真实信息；尚未提供的单位、联系方式、论文与项目统一显示为「敬请期待」。
+内容已按个人资料更新：姓名、本科阶段与专业为真实信息；尚未提供的单位、联系方式、论文与项目统一显示为「敬请期待」。
 
 > 技术栈：Vite 7 + React 19 + TypeScript 5.9 + Zustand 5 + React Router 7 + React Three Fiber 9 + drei + postprocessing + framer-motion
 
@@ -52,7 +52,7 @@
 | `/contact` | 联系 | GitHub、交流形式、待补充联系方式 |
 | `*` | 404 | 未匹配路由的降级页面 |
 
-页面底部有「上一页 / 下一页」导航；首页的六个页面入口固定在线框球周围，
+子页面底部有「上一页 / 下一页」导航；首页的六个页面入口固定在线框球周围，
 子页面左侧提供可折叠的导航栏（桌面端默认展开，移动端为带遮罩的抽屉）。
 全站不使用顶部导航栏和右侧页面指示器。
 
@@ -124,6 +124,7 @@ CV_Presentation/
 │  │  ├─ Scene.tsx                # 场景装配
 │  │  ├─ CameraRig.tsx            # 相机运镜与视差
 │  │  ├─ AgentCore.tsx            # 抽象智能体线框
+│  │  ├─ HomeNav.tsx              # 首页六顶点页面入口
 │  │  ├─ NeuralGraph.tsx          # 神经节点与连线
 │  │  ├─ NeuralParticles.tsx      # 粒子星云（自定义 shader）
 │  │  ├─ GridFloor.tsx            # 空间网格
@@ -157,6 +158,19 @@ CV_Presentation/
 - **页面路径映射**：`src/utils/navigation.ts` 的 `PAGE_PATHS`
 - **页面切换同步**：`src/hooks/useRouteSync.ts`
 
+### 路径与资源约定
+
+| 类型 | 约定 |
+| --- | --- |
+| 源码引用 | 统一使用 `@/...` 别名，避免深层相对路径 |
+| 页面跳转 | 统一使用 `pagePath(id)` / `Link`，不要在组件中写死 `/CV_Presentation/...` |
+| 浏览器实际地址 | 需要跨出 React Router 时使用 `browserPath(id)`，自动带部署 base |
+| 个人照片 | 放在仓库根目录 `images/individual_photo.jpg`，由 `src/data/mock/profile.ts` 导入，构建后输出为 `dist/assets/individual_photo-<hash>.jpg` |
+| 公共静态文件 | 放在 `public/`，构建时原样复制；`index.html` 中 favicon 使用 `%BASE_URL%favicon.svg` |
+| 部署 base | 只在 `vite.config.ts` 与 `import.meta.env.BASE_URL` 中处理 |
+| 深链接回退 | `vite.config.ts` 在构建后生成 `dist/404.html` |
+| 生产校验 | GitHub Actions 部署后会检查页面是否仍在加载 `/src/main.tsx`（源码未构建） |
+
 ---
 
 ## 3D 场景实现
@@ -166,7 +180,8 @@ CV_Presentation/
 | 元素 | 文件 | 实现要点 |
 | --- | --- | --- |
 | 抽象智能体 | `src/three/AgentCore.tsx` | 二十面体线框 + 发光内核 + 三层轨道环与卫星节点；悬停放大、点击选中 |
-| 神经节点网络 | `src/three/NeuralGraph.tsx` | 6 个节点 + 8 条连线（BufferGeometry 一次构建），逐节点 hover / click |
+| 首页六顶点导航 | `src/three/HomeNav.tsx` | 在线框球周围渲染 6 个页面入口，使用 drei `Html` + 全局 navigate |
+| 神经节点网络 | `src/three/NeuralGraph.tsx` | 子页面显示 6 个节点 + 8 条连线（BufferGeometry 一次构建），逐节点 hover / click |
 | 粒子星云 | `src/three/NeuralParticles.tsx` | 单个 `Points` + 自定义 shader 闪烁，数量随质量档位变化 |
 | 空间网格 | `src/three/GridFloor.tsx` | drei `<Grid>`，远处淡出，可在控制台关闭 |
 | 扫描波纹 | `src/three/ScanRings.tsx` | 3 组 RingGeometry 循环扩散，不触发 React 渲染 |
@@ -198,7 +213,7 @@ DOF 仅 high 档开启且半分辨率；移动端默认 medium 并关闭 DOF。
 src/styles/
 ├─ index.css        # 入口，按顺序 @import
 ├─ base.css         # 设计令牌、重置、排版、页面容器、玻璃面板、按钮、标签
-├─ layout.css       # SideNav、HUD、页脚（旧导航样式保留但未渲染）
+├─ layout.css       # SideNav、HUD、页脚
 ├─ components.css   # 3D 控制台、节点详情、Tooltip、启动加载层
 ├─ sections.css     # 首页 hero、简介、学习兴趣、论文、项目、联系
 ├─ pages.css        # 学习原则、学习闭环、交流状态、翻页、空状态、404
@@ -307,6 +322,10 @@ Copy-Item .env.production.example .env.production.local
 3. 推送 workflow 文件后，Actions 页面会出现 `Deploy to GitHub Pages` 工作流
 4. 如果第一次运行时 Pages 还没启用，启用后重新运行一次该 workflow 即可
 
+部署 job 最后会请求 `page_url` 做一次内容校验：如果页面仍在加载
+`/src/main.tsx`（说明 Pages 还在发布仓库源码），workflow 会失败并提示检查
+Settings → Pages 的 Source，避免出现「Actions 绿色但线上是源码」的情况。
+
 站点地址：`https://<username>.github.io/<repository>/`。
 
 > 绑定自定义域名或部署到用户站点时，把 workflow 中构建步骤的
@@ -352,6 +371,18 @@ npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
 预览地址：`http://127.0.0.1:4173/CV_Presentation/`，页面路由为
 `http://127.0.0.1:4173/CV_Presentation/research` 等（不带 `#`）。
 
+构建后可以快速检查三项关键产物：
+
+```powershell
+npm run build
+Test-Path dist/404.html
+Get-ChildItem dist/assets/individual_photo-*.jpg
+Select-String dist/index.html 'assets/index-'
+```
+
+`dist/index.html` 使用的是带 `/CV_Presentation/` base 的绝对资源路径，
+因此不要直接双击用 `file://` 打开；请使用 `npm run preview` 或静态服务器。
+
 ### 5. 路由与静态资源 404 排查
 
 | 现象 | 原因 | 处理 |
@@ -371,7 +402,7 @@ npm run preview    # 本地检查生产构建（注意 URL 带 base 路径）
 
 ### 当前内容状态
 
-站点已根据 `docs/personal_information.md` 与个人照片更新：
+站点已根据个人资料与照片更新：
 
 | 内容 | 当前状态 | 维护位置 |
 | --- | --- | --- |
@@ -491,7 +522,7 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 | ≤ 900px | 首屏单列，简介单列，项目 2 列，原则/流程重排 |
 | ≤ 768px | 项目/研究单列，内容区单列，3D 相机拉远，节点详情改为底部面板 |
 | ≤ 640px | 原则、流程单列，翻页导航紧凑 |
-| ≤ 520px | 按钮全宽、标签换行、隐藏品牌副标题 |
+| ≤ 520px | 按钮全宽、标签换行、首页页面链接两列 |
 
 ---
 
@@ -499,7 +530,7 @@ npm run deploy     # 构建并发布到 gh-pages（请自行确认后执行）
 
 - BrowserRouter 的深链接在 GitHub Pages 上由 `404.html` 回退渲染，HTTP 状态码为 404 但页面内容正常；如需严格 200，需要服务端重写或支持 SPA fallback 的托管平台。
 - 3D 悬停依赖鼠标（`hover: hover`）；移动端通过首页页面链接 / 研究兴趣卡片点击打开详情。
-- 节点详情面板是轻量展示层，未做完整焦点陷阱；如需无障碍弹窗可接入 `@reach/dialog` 等。
+- 节点详情面板 / 移动端侧边导航是轻量展示层，未做完整焦点陷阱；如需严格无障碍可接入 `@reach/dialog` 等。
 - 联系页 Email 与 GitHub 已可用；Google Scholar / CV 显示为「敬请期待」。
 - 首页不展示姓名、照片、学校、邮箱等个人资料，这些信息集中在「关于我」页。
 - 论文与项目页面目前为「敬请期待」空状态，数据补入后会自动显示列表 / 卡片。

@@ -15,9 +15,8 @@ import { NeuralParticles } from './NeuralParticles';
 import { ScanRings } from './ScanRings';
 import { SceneBackdrop } from './SceneBackdrop';
 
-export function Scene(): ReactElement {
+export function Scene({ isHome }: { isHome: boolean }): ReactElement {
   const showGrid = useSceneStore((state) => state.showGrid);
-  const activeSection = useSceneStore((state) => state.activeSection);
 
   return (
     <>
@@ -29,7 +28,7 @@ export function Scene(): ReactElement {
 
       <NeuralParticles />
       <AgentCore />
-      {activeSection === 'home' ? <HomeNav /> : <NeuralGraph />}
+      {isHome ? <HomeNav /> : <NeuralGraph />}
 
       {showGrid ? <GridFloor /> : null}
       <ScanRings />

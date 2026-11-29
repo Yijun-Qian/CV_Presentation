@@ -13,7 +13,7 @@ import { setSceneHoverCursor } from '@/utils/cursor';
 import { Scene } from './Scene';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 
-export function SceneCanvas(): ReactElement {
+export function SceneCanvas({ isHome }: { isHome: boolean }): ReactElement {
   const quality = useSceneStore((state) => state.quality);
   const preset = QUALITY_PRESETS[quality];
 
@@ -39,7 +39,7 @@ export function SceneCanvas(): ReactElement {
             setSceneHoverCursor(false);
           }}
         >
-          <Scene />
+          <Scene isHome={isHome} />
         </Canvas>
       </SceneErrorBoundary>
     </div>

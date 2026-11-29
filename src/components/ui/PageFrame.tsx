@@ -12,7 +12,7 @@ interface PageFrameProps {
   children: ReactNode;
 }
 
-/** 内容页统一外壳：固定导航留白 + 页头 + 页脚翻页 */
+/** 内容页统一外壳：页头 + 内容 + 翻页 */
 export function PageFrame({
   id,
   index,

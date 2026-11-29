@@ -3,8 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Embodied-intelligence research portfolio skeleton with a blue sci-fi 3D scene.",
-  "homepage": "https://<GITHUB_USERNAME>.github.io/CV_Presentation/",
+  "description": "钱奕钧的具身智能本科学习主页，基于 React + React Three Fiber + Zustand 的蓝色科研风静态站点。",
+  "homepage": "https://yijun-qian.github.io/CV_Presentation/",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

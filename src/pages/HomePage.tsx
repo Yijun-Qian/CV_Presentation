@@ -4,7 +4,7 @@ import { NAV_ITEMS } from '@/config/sections';
 import { pagePath } from '@/utils/navigation';
 import { GlowButton } from '@/components/ui/GlowButton';
 
-/** 首页：无导航栏的沉浸式主题页，页面入口完全由 3D 线框球周围的顶点承担 */
+/** 首页：无顶部导航栏的沉浸式主题页；桌面端入口由 3D 线框球顶点承担，移动端使用六格链接 */
 export function HomePage(): ReactNode {
   return (
     <div className="page-view page-view--home" data-page="home">

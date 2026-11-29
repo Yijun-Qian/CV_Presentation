@@ -69,6 +69,10 @@ export function AboutPage(): ReactNode {
               <dd>{profile.affiliation}</dd>
             </div>
             <div>
+              <dt>LAB / 实验室</dt>
+              <dd>{profile.lab}</dd>
+            </div>
+            <div>
               <dt>EMAIL / 邮箱</dt>
               <dd>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>

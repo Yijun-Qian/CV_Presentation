@@ -10,42 +10,36 @@ export const NAV_ITEMS: NavItem[] = [
     label: '首页',
     en: 'HOME',
     index: '01',
-    summary: '大二本科生，生物科学背景，关注具身智能。',
   },
   {
     id: 'about',
     label: '简介',
     en: 'ABOUT',
     index: '02',
-    summary: '个人背景、学习原则与当前关注。',
   },
   {
     id: 'research',
     label: '研究',
     en: 'RESEARCH',
     index: '03',
-    summary: '具身智能相关的学习兴趣与入门路线。',
   },
   {
     id: 'publications',
     label: '成果',
     en: 'PUBLICATIONS',
     index: '04',
-    summary: '论文与预印本筹备中，敬请期待。',
   },
   {
     id: 'projects',
     label: '项目',
     en: 'PROJECTS',
     index: '05',
-    summary: '课程与个人实践记录，敬请期待。',
   },
   {
     id: 'contact',
     label: '联系',
     en: 'CONTACT',
     index: '06',
-    summary: '联系方式补充中，可先查看 GitHub。',
   },
 ];
 

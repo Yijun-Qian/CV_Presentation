@@ -73,6 +73,7 @@ export function HomeNav(): ReactElement {
               {/* Html 使用独立 portal，无法读取 Router context，因此通过全局 navigate 走 SPA */}
               <a
                 href={browserPath(item.id)}
+                aria-current={item.id === 'home' ? 'page' : undefined}
                 onClick={(event) => {
                   event.preventDefault();
                   navigateToPage(item.id);

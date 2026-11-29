@@ -42,15 +42,12 @@
 
   /* 尺寸 */
   --radius: 16px;
-  --radius-sm: 10px;
-  --nav-height: 78px;
   --container: 1200px;
 
   /* 阴影 / 辉光 */
   --shadow-panel: 0 30px 80px -40px rgba(0, 0, 0, 0.95),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --glow-soft: 0 0 24px rgba(56, 189, 248, 0.22);
-  --glow-strong: 0 0 46px rgba(56, 189, 248, 0.38);
 }
 
 *,
@@ -236,12 +233,9 @@ code {
 }
 
 /* 需要接收指针事件的层 */
-.nav,
-.section-rail,
 .console,
 .node-panel,
 .footer,
-.hero__panel,
 .surface,
 a,
 button,
@@ -361,49 +355,6 @@ main:focus {
   color: var(--accent);
 }
 
-.panel-title {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.panel-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.panel-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  color: var(--ink-faint);
-  white-space: nowrap;
-}
-
-.panel-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-.panel-foot__count {
-  color: var(--accent);
-}
-
 /* 占位符 */
 .ph {
   display: inline-block;
@@ -484,41 +435,6 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-}
-
-/* 状态点 */
-.status-dot {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.status-dot__core {
-  position: relative;
-  z-index: 1;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
-}
-
-.status-dot__ping {
-  position: absolute;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.status-dot__label {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  color: var(--ink-faint);
 }
 
 /* 辉光按钮 */

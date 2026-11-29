@@ -9,8 +9,3 @@ export function cx(
 export function pad(value: number, length = 2): string {
   return String(value).padStart(length, '0');
 }
-
-/** 限制在区间内 */
-export function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}

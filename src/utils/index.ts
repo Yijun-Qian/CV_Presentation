@@ -1,4 +1,4 @@
-export { clamp, cx, pad } from './format';
+export { cx, pad } from './format';
 export { renderPlaceholders, PlaceholderText } from './placeholders';
 export {
   buildEdgeVertices,

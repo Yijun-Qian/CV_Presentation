@@ -67,7 +67,7 @@ export default function App() {
           跳到主要内容
         </a>
 
-        <SceneCanvas />
+        <SceneCanvas isHome={isHome} />
 
         <div className="page">
           <HudFrame />
